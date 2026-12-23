@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dextra-nav"
+version = "0.1.0"
+description = "Lightweight pure-vision UI navigation runtime, hardened action-schema-v2 parser, 2-step foveal zoom loop, and 125 Hz neuromotor cursor bridge for FerroLoop Dextra models."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "FerroLoop" }]
+keywords = ["gui-agent", "computer-use", "vision-language-model", "dextra", "pure-vision", "cursor"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "httpx>=0.27.0",
+    "pillow>=10.0.0",
+    "pydantic>=2.8.0",
+]
+
+[project.optional-dependencies]
+transformers = [
+    "accelerate>=1.0.0",
+    "torch>=2.4.0",
+    "transformers>=5.27.0",
+]
+playwright = [
+    "playwright>=1.45.0",
+]
+dev = [
+    "mypy>=1.11.0",
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+dextra-nav = "dextra_nav.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/FerroLoop/dextra-nav"
+Repository = "https://github.com/FerroLoop/dextra-nav"
+Models = "https://huggingface.co/collections/FerroLoop/dextra-6b1f1a705124cfa8755c5cd5"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dextra_nav"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
