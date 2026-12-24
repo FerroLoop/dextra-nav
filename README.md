@@ -1,6 +1,6 @@
 # `dextra-nav`
 
-Lightweight pure-vision UI navigation runtime, hardened **`action-schema-v2`** parser, automatic **2-step foveal zoom** loop, and **125 Hz neuromotor cursor bridge** for [FerroLoop Dextra](https://huggingface.co/collections/FerroLoop/dextra-6b1f1a705124cfa8755c5cd5) vision-language models.
+Lightweight pure-vision UI navigation runtime, hardened **`action-schema-v2`** parser, automatic **2-step foveal zoom** loop, and **125 Hz neuromotor cursor bridge** for FerroLoop [Dextra 1.5](https://huggingface.co/collections/FerroLoop/dextra-15-6b2c662276e072060f40c988) and [Dextra 1.0](https://huggingface.co/collections/FerroLoop/dextra-10-6b1f1a705124cfa8755c5cd5) vision-language models.
 
 - **Zero heavy training dependencies:** Core runtime depends only on `pydantic>=2.8`, `pillow`, and `httpx` (Python `>=3.10`).
 - **Hardened `Dextra 1.5` Reference Parser:** Exact integer mass-conserving parallel `dt` resampling + bounded screen-bezel intermediate waypoint clamping (`[-100, 1100] → [0, 1000]`) + safe unpaired/unclosed `<think>` stripping (`99.97%` valid rate across `9,546` grounding samples; strict zero-tolerance mode available via `max_dt_length_delta=0, max_bezel_overshoot_grid=0`).
@@ -11,7 +11,7 @@ Lightweight pure-vision UI navigation runtime, hardened **`action-schema-v2`** p
 
 ## Published Models (`FerroLoop` Hugging Face Hub)
 
-All models are Apache-2.0 (`gated: auto`) pure-vision multi-point cursor navigation models trained without DOM or accessibility-tree inputs.
+All models are Apache-2.0 (`gated: auto`) pure-vision multi-point cursor navigation models trained without DOM or accessibility-tree inputs. Collections: **[Dextra 1.5](https://huggingface.co/collections/FerroLoop/dextra-15-6b2c662276e072060f40c988)** · **[Dextra 1.0](https://huggingface.co/collections/FerroLoop/dextra-10-6b1f1a705124cfa8755c5cd5)**.
 
 | Model | Active / Total | `SS-Pro-300` 2-Step Zoom | `SS-Pro` 1-Step Native | `OSWorld-G` Zoom / Native | `UI-Vision` Zoom / Native | `ScreenSpot-v2` | `InfoVQA-200` (EM / ANLS) | `transformers` Min |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

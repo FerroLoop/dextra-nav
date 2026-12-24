@@ -49,7 +49,8 @@ dextra-nav = "dextra_nav.cli:main"
 [project.urls]
 Homepage = "https://github.com/FerroLoop/dextra-nav"
 Repository = "https://github.com/FerroLoop/dextra-nav"
-Models = "https://huggingface.co/collections/FerroLoop/dextra-6b1f1a705124cfa8755c5cd5"
+"Dextra 1.5 Models" = "https://huggingface.co/collections/FerroLoop/dextra-15-6b2c662276e072060f40c988"
+"Dextra 1.0 Models" = "https://huggingface.co/collections/FerroLoop/dextra-10-6b1f1a705124cfa8755c5cd5"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dextra_nav"]
